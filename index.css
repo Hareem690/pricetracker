@@ -1,0 +1,76 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aura-cyan: #00f2ff;
+  --aura-purple: #bc13fe;
+  --aura-pink: #ff00bd;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #050505 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aura-shadow-cyan {
+  box-shadow: 0 0 20px -5px var(--aura-cyan);
+}
+
+.aura-shadow-purple {
+  box-shadow: 0 0 20px -5px var(--aura-purple);
+}
+
+.aura-text-glow {
+  text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.neon-border:hover {
+  border-color: var(--aura-cyan);
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+@keyframes pulse-aura {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+.animate-pulse-aura {
+  animation: pulse-aura 3s infinite ease-in-out;
+}
+
+/* Calendar Specifics */
+.calendar-day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.calendar-day:hover:not(.empty) {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.calendar-day.has-reminder {
+  background: rgba(188, 19, 254, 0.15);
+  border: 1px solid var(--aura-purple);
+}
